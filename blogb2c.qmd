@@ -37,6 +37,17 @@ library(reactable)
 library(stringi)
 library(googlesheets4)
 
+# highcharter bản mới đã bỏ hc_yAxis_multiples -> tự định nghĩa lại (bản cũ vẫn dùng hàm gốc)
+if (!exists("hc_yAxis_multiples")) {
+  hc_yAxis_multiples <- function(hc, ...) {
+    axes <- list(...)
+    if (length(axes) == 1 && is.null(names(axes)) && is.list(axes[[1]]) &&
+        all(vapply(axes[[1]], is.list, logical(1)))) axes <- axes[[1]]
+    hc$x$hc_opts$yAxis <- axes
+    hc
+  }
+}
+
 ```
 
 ```{r, warning=FALSE, message=FALSE, results = 'hide', echo = FALSE}
