@@ -1,5 +1,5 @@
 ---
-title: "Báo cáo phòng Triển khai"
+title: "Báo cáo B2C - Nguồn việc tồn"
 format:
   html:
     page-layout: full
@@ -37,10 +37,6 @@ library(reactable)
 library(stringi)
 library(googlesheets4)
 
-writeLines(
-  paste0('{"buildTime": "', format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ"), '"}'),
-  "last-build.json"
-)
 ```
 
 

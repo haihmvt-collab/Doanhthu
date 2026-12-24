@@ -12,10 +12,18 @@ website:
     background: dark
     pinned: true
     left:
-      - href: home.qmd
-        text: BÁO CÁO TỔNG QUAN
-      - href: blog.qmd
-        text: HĐ QUÁ HẠN THEO MẢNG
+      - text: "B2B"
+        menu:
+          - href: home.qmd
+            text: BÁO CÁO TỔNG QUAN
+          - href: blog.qmd
+            text: HĐ QUÁ HẠN THEO MẢNG
+      - text: "B2C"
+        menu:
+          - href: homeb2c.qmd
+            text: B2C - NGUỒN VIỆC TỒN
+          - href: blogb2c.qmd
+            text: B2C - DỰ KIẾN DT THÁNG
   page-footer:
     left: "© {2025} Haihm"
     right: "Data Analyst"

@@ -1,5 +1,5 @@
 ---
-title: "Báo cáo phòng Triển khai"
+title: "Báo cáo B2C - Dự kiến DT tháng"
 format:
   html:
     page-layout: full
@@ -844,7 +844,7 @@ function(el, x) {
 tagList(
   tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/dom-to-image/2.6.0/dom-to-image.min.js"),
 
-  div(id = "table-wrapper-01",
+  div(id = "table-wrapper-rank",
     
     # Bảng reactable của bạn
     shiny::fluidRow(
@@ -1097,7 +1097,7 @@ function(el, x) {
 tagList(
   tags$script(src = "https://cdnjs.cloudflare.com/ajax/libs/dom-to-image/2.6.0/dom-to-image.min.js"),
 
-  div(id = "table-wrapper-01",
+  div(id = "table-wrapper-ngay",
     
     # Bảng reactable của bạn
     shiny::fluidRow(
@@ -1303,8 +1303,8 @@ b2c_aio1 %>%
             gtri_chuathicong = round(sum(gtri[!is.na(ma_hd) & cn_tiendo == "Chưa thi công" & cn_thangdk == thang_n], na.rm = TRUE)/10^6,0),
             so_dangthicong = sum(!is.na(ma_hd) & cn_tiendo == "Đang thi công" & cn_thangdk == thang_n, na.rm = TRUE),
             gtri_dangthicong = round(sum(gtri[!is.na(ma_hd) & cn_tiendo == "Đang thi công" & cn_thangdk == thang_n], na.rm = TRUE)/10^6,0),
-            so_thicongxong = sum(!is.na(ma_hd) & cn_thangdk == thang_n & cn_tiendo == "Thi công xong" | cn_tiendo ==  "Đã có BBNT", na.rm = TRUE),
-            gtri_thicongxong = round(sum(gtri[!is.na(ma_hd) & cn_thangdk == thang_n & cn_tiendo == "Thi công xong" | cn_tiendo ==  "Đã có BBNT"], na.rm = TRUE)/10^6,0),
+            so_thicongxong = sum(!is.na(ma_hd) & cn_thangdk == thang_n & (cn_tiendo == "Thi công xong" | cn_tiendo == "Đã có BBNT"), na.rm = TRUE),
+            gtri_thicongxong = round(sum(gtri[!is.na(ma_hd) & cn_thangdk == thang_n & (cn_tiendo == "Thi công xong" | cn_tiendo == "Đã có BBNT")], na.rm = TRUE)/10^6,0),
             so_kodientiendo = sum(!is.na(ma_hd) & is.na(cn_tiendo) & cn_thangdk == thang_n, na.rm = TRUE),
             gtri_kodientiendo = round(sum(gtri[!is.na(ma_hd) & is.na(cn_tiendo) & cn_thangdk == thang_n], na.rm = TRUE)/10^6,0)
             ) -> bc_tiendo_cnct

@@ -11,7 +11,7 @@ on:
 
 # Không cho 2 lượt chạy chồng nhau (bấm Run nhiều lần / trùng giờ lịch)
 concurrency:
-  group: deploy-cloudflare
+  group: deploy-doanhthu
   cancel-in-progress: false
 
 jobs:
@@ -75,9 +75,15 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Tạo trang Cloudflare Pages (chỉ lần đầu, đã có thì bỏ qua)
+        run: npx --yes wrangler@3 pages project create doanhthu-ptk --production-branch=main || echo "Trang doanhthu-ptk đã tồn tại"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy _site --project-name=b2b-ptk --branch=main --commit-dirty=true
+          command: pages deploy _site --project-name=doanhthu-ptk --branch=main --commit-dirty=true
