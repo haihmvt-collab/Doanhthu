@@ -1864,8 +1864,7 @@ hc_a <- highchart() %>%
   hc_legend(enabled = TRUE, align = "center", verticalAlign = "bottom",
             itemStyle = list(color = "black", fontWeight = "bold",
                              fontFamily = "cambria", fontSize = "13px")) %>%
-  hc_exporting(enabled = TRUE, filename = "xu-huong-PAKH") %>%
-  hc_add_dependency("modules/offline-exporting.js")
+  hc_exporting(enabled = TRUE, filename = "xu-huong-PAKH")
 
 # 4. Thêm mỗi AM một đường
 for (i in seq_along(phongs)) {
@@ -1951,8 +1950,7 @@ hc_b <- highchart() %>%
   hc_legend(enabled = TRUE, align = "center", verticalAlign = "bottom",
             itemStyle = list(color = "black", fontWeight = "bold",
                              fontFamily = "cambria", fontSize = "13px")) %>%
-  hc_exporting(enabled = TRUE, filename = "xu-huong-PAKH") %>%
-  hc_add_dependency("modules/offline-exporting.js")
+  hc_exporting(enabled = TRUE, filename = "xu-huong-PAKH")
 
 # 4. Thêm mỗi AM một đường
 
@@ -2036,8 +2034,7 @@ hc <- highchart() %>%
   hc_colors(c("#645889")) %>%
   hc_legend(labels = list(style = list(color = "black", fontWeight = "bold",
                                        fontFamily = "cambria", fontSize = "20px"))) %>%
-  hc_exporting(enabled = TRUE, filename = "xu-huong-PAKH") %>%
-  hc_add_dependency("modules/offline-exporting.js")   # tải ảnh không cần internet
+  hc_exporting(enabled = TRUE, filename = "xu-huong-PAKH")   # tải ảnh không cần internet
 
 # 3. Gắn JS xử lý filter + nút tải ảnh
 hc <- hc %>% onRender(sprintf("
@@ -2112,8 +2109,7 @@ hc_1 <- highchart() %>%
   hc_colors(c("#645889")) %>%
   hc_legend(labels = list(style = list(color = "black", fontWeight = "bold",
                                        fontFamily = "cambria", fontSize = "20px"))) %>%
-  hc_exporting(enabled = TRUE, filename = "TC-xong") %>%
-  hc_add_dependency("modules/offline-exporting.js")   # tải ảnh không cần internet
+  hc_exporting(enabled = TRUE, filename = "TC-xong")   # tải ảnh không cần internet
 
 # 3. Gắn JS xử lý filter + nút tải ảnh
 hc_1 <- hc_1 %>% onRender(sprintf("
